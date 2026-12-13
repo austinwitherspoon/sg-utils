@@ -1,0 +1,70 @@
+# Install once with:  uv tool install pre-commit --with pre-commit-uv && pre-commit install
+# Run on everything: pre-commit run --all-files
+# Update hook versions: pre-commit autoupdate
+#
+# Tests are not run here (too slow for every commit); CI runs them on every pull request.
+
+default_install_hook_types: [pre-commit]
+minimum_pre_commit_version: "4.0.0"
+
+repos:
+  # General file hygiene.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: debug-statements
+
+  # Lint (with autofix) and format. Configured in pyproject.toml.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  # Type check the whole project against its locked dependencies. Configured in pyproject.toml.
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.4.0
+    hooks:
+      - id: ty
+        args: [--locked]
+
+  # Keep uv.lock in sync with pyproject.toml.
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.13.15
+    hooks:
+      - id: uv-lock
+
+  # Validate pyproject.toml against the packaging standards (catches bad PyPI metadata early).
+  - repo: https://github.com/abravalheri/validate-pyproject
+    rev: v0.27
+    hooks:
+      - id: validate-pyproject
+
+  # Lint GitHub Actions workflows: syntax, expressions and embedded shell scripts.
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
+  # Audit GitHub Actions workflows for security problems (important: release.yml publishes).
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
+    hooks:
+      - id: zizmor
+
+  # Catch spelling mistakes in code, docstrings and docs. Configure in pyproject.toml.
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.53.0
+    hooks:
+      - id: typos

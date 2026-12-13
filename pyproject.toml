@@ -1,0 +1,121 @@
+[project]
+name = "sg-tools"
+version = "0.1.0"
+description = "Common tools for working with Autodesk Flow Production Tracking (ShotGrid / Shotgun), including threaded and async querying."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Austin Witherspoon", email = "46503991+austinwitherspoon@users.noreply.github.com" }
+]
+requires-python = ">=3.10"
+keywords = ["shotgun", "shotgrid", "flow production tracking", "autodesk", "vfx", "pipeline", "asyncio"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "shotgun-api3>=3.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/austinwitherspoon/sg-tools"
+Documentation = "https://austinwitherspoon.github.io/sg-tools/"
+Repository = "https://github.com/austinwitherspoon/sg-tools"
+Issues = "https://github.com/austinwitherspoon/sg-tools/issues"
+
+[dependency-groups]
+dev = [
+    "fake-sg",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "ty>=1.4",
+    { include-group = "docs" },
+]
+docs = [
+    "furo>=2024.8.6",
+    "myst-parser>=4.0",
+    "sphinx>=8.1",
+    "sphinx-autodoc-typehints>=2.5",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+# --- Ruff -------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",  # pycodestyle / pyflakes
+    "I",            # isort
+    "B",            # bugbear
+    "UP",           # pyupgrade
+    "D",            # pydocstyle: docstrings everywhere
+    "ANN",          # type annotations everywhere
+    "SIM", "RUF", "PT", "ASYNC",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "ANN"]
+"docs/**" = ["D", "ANN"]
+
+# --- ty ---------------------------------------------------------------------
+[tool.ty.environment]
+python-version = "3.10"
+
+[tool.ty.src]
+include = ["src", "tests", "docs"]
+
+[tool.ty.terminal]
+error-on-warning = true
+
+# --- Pytest -----------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = [
+    "--strict-markers",
+    "--doctest-modules",
+    "--cov=sg_tools",
+    "--cov-report=term-missing",
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "integration: tests that talk to a real Flow Production Tracking site (need SG_* env vars).",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["sg_tools"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "@overload",
+]
+
+[tool.uv.sources]
+fake-sg = { path = "../fake-sg", editable = true }

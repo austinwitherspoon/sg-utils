@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call: # reused by release.yml so nothing is published unless CI passes
+    secrets:
+      SG_URL:
+        required: false
+      SG_SCRIPT_NAME:
+        required: false
+      SG_API_KEY:
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pre-commit:
+    name: Pre-commit (ruff, ty, workflow and file checks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+      # Same hooks developers run locally (.pre-commit-config.yaml).
+      - run: uvx --with pre-commit-uv==4.4.5 pre-commit@4.7.0 run --all-files --show-diff-on-failure
+
+  test:
+    name: Tests (Python ${{ matrix.python-version }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: windows-latest
+            python-version: "3.10"
+          - os: macos-latest
+            python-version: "3.10"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --locked
+      # Unit tests + doctests; fails below 90% coverage. No SG_* secrets here,
+      # so integration tests are skipped.
+      - run: uv run pytest
+
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    # Only runs when the repository has the SG_* secrets (never on forks).
+    env:
+      SG_URL: ${{ secrets.SG_URL }}
+      SG_SCRIPT_NAME: ${{ secrets.SG_SCRIPT_NAME }}
+      SG_API_KEY: ${{ secrets.SG_API_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - name: Run integration tests
+        run: |
+          if [ -z "$SG_URL" ]; then
+            echo "::notice::SG_* secrets are not set; skipping integration tests."
+            exit 0
+          fi
+          uv run pytest -m integration --no-cov

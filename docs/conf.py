@@ -1,0 +1,30 @@
+"""Sphinx configuration for sg-tools."""
+
+from importlib.metadata import version as _version
+
+project = "sg-tools"
+author = "Austin Witherspoon"
+copyright = "2026, Austin Witherspoon"
+release = _version("sg-tools")
+version = ".".join(release.split(".")[:2])
+
+extensions = [
+    "sphinx.ext.autodoc",
+    "sphinx.ext.napoleon",
+    "sphinx.ext.intersphinx",
+    "sphinx.ext.viewcode",
+    "sphinx_autodoc_typehints",
+    "myst_parser",
+]
+
+source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
+exclude_patterns = ["_build"]
+
+autodoc_default_options = {"members": True, "show-inheritance": True}
+napoleon_google_docstring = True
+napoleon_numpy_docstring = False
+
+intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
+
+html_theme = "furo"
+html_title = f"sg-tools {release}"
