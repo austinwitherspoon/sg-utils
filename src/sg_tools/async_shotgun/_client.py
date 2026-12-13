@@ -201,19 +201,14 @@ def _parse_upload_result(result: str) -> int:
 
 
 class AsyncShotgun:
-    """An ``asyncio`` client for Autodesk Flow Production Tracking (ShotGrid / Shotgun).
+    """An ``async`` / ``await`` client for Autodesk Flow Production Tracking (ShotGrid / Shotgun).
 
-    ``AsyncShotgun`` has the same methods, arguments, results, and errors as
-    :class:`shotgun_api3.Shotgun`, but every method that talks to the server is ``async`` and
-    uses `httpx2 <https://github.com/pydantic/httpx2>`_ so it never blocks the event loop.
+    Has the same methods, arguments, results, and errors as :class:`shotgun_api3.Shotgun`,
+    with ``async`` network calls so you can run many queries at once using :func:`asyncio.gather`.
 
-    You can share one client across many async tasks using :func:`asyncio.gather`. At most
-    ``max_concurrent_requests`` run at the same time; extra calls wait their turn. Use each
-    client from one event loop only.
-
-    Creating the client does not connect to the server. When ``connect=True`` (the default),
-    it connects when you enter ``async with`` or await :meth:`connect`; otherwise it connects
-    on the first API call.
+    Use ``async with`` so the client connects on entry and closes cleanly when done. At most
+    ``max_concurrent_requests`` (default 10) run at the same time. Use each client from one
+    event loop only.
 
     Attributes:
         config: Settings for timeouts, retries, and connection options.
@@ -2624,7 +2619,7 @@ class AsyncShotgun:
         Example:
             .. code-block:: python
 
-                thread = await sg.note_thread_read(6013, {"Note": ["addressings_to"]})
+                thread = await sg.note_thread_read(6013, {"Note": ["addressing_to"]})
         """
         await self._ensure_minimum_version((6, 2, 0), "note_thread")
         entity_fields = entity_fields or {}

@@ -1,8 +1,7 @@
-"""Common tools for working with Autodesk Flow Production Tracking (formerly ShotGrid / Shotgun).
+"""Simple Python helpers for Autodesk Flow Production Tracking (formerly ShotGrid / Shotgun).
 
-``sg_tools`` builds on top of the official ``shotgun_api3`` client and adds helpers for
-common tasks, including threaded and ``asyncio``-based querying. :class:`AsyncShotgun` is an
-``asyncio``-native client with the same API as ``shotgun_api3.Shotgun``.
+Provides :class:`ThreadSafeShotgun` for sharing one connection across threads, and
+:class:`AsyncShotgun` for ``async`` / ``await`` code.
 
 Example:
     >>> import sg_tools

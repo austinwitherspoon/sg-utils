@@ -1,31 +1,56 @@
 # Quick start
 
-Create a connection with the official client using an API script's credentials. Read them
-from the environment rather than hard-coding them:
+Store your site URL and API credentials in environment variables rather than putting them directly
+in your code:
+
+- `SG_URL` — your site URL (for example `https://yourstudio.shotgrid.autodesk.com`)
+- `SG_SCRIPT_NAME` — your API script name
+- `SG_API_KEY` — your API script key
+
+## Option 1: Using threads
+
+If your code uses threads, use {class}`~sg_tools.ThreadSafeShotgun` instead of
+`shotgun_api3.Shotgun`. It has the exact same methods, and you can share one instance across
+threads:
 
 ```python
 import os
 
-import shotgun_api3
+from sg_tools import ThreadSafeShotgun
 
-sg = shotgun_api3.Shotgun(
+with ThreadSafeShotgun(
     os.environ["SG_URL"],
     script_name=os.environ["SG_SCRIPT_NAME"],
     api_key=os.environ["SG_API_KEY"],
-)
+) as sg:
+    shots = sg.find("Shot", [], ["code"])
+    print(len(shots))
 ```
 
-Check which version of `sg-tools` is installed:
+See {doc}`thread_safe` for more details.
+
+## Option 2: Using `asyncio`
+
+If your code uses `async` and `await`, use {class}`~sg_tools.AsyncShotgun`:
 
 ```python
-import sg_tools
+import asyncio
+import os
 
-print(sg_tools.__version__)
+from sg_tools import AsyncShotgun
+
+
+async def main() -> None:
+    async with AsyncShotgun(
+        os.environ["SG_URL"],
+        script_name=os.environ["SG_SCRIPT_NAME"],
+        api_key=os.environ["SG_API_KEY"],
+    ) as sg:
+        shots = await sg.find("Shot", [], ["code"])
+        print(len(shots))
+
+
+asyncio.run(main())
 ```
 
-To share one connection between threads, see {doc}`thread_safe`.
-
-For `asyncio` code, use {class}`sg_tools.AsyncShotgun`, which has the same API with
-awaitable methods. See [Async client](async_shotgun.md).
-
-Guides for each tool are added here as features land.
+See {doc}`async_shotgun` for more details.

@@ -1,16 +1,19 @@
 # sg-tools
 
-Common tools for working with **Autodesk Flow Production Tracking** (formerly ShotGrid /
-Shotgun), the production tracking system used across VFX, animation and games.
+Simple Python helpers for **Autodesk Flow Production Tracking** (formerly ShotGrid / Shotgun).
 
 `sg-tools` builds on the official [`shotgun_api3`](https://github.com/shotgunsoftware/python-api)
-client and adds helpers for the things pipeline developers end up writing over and over,
-including **threaded** and **`asyncio`-based** querying so you can run many requests at once
-instead of waiting on them one by one.
+library and adds two main tools so you can run many requests at once instead of one by one:
 
-> **Status:** early development (alpha). The API may change between minor releases until 1.0.
+- **`ThreadSafeShotgun`** — a drop-in replacement for `Shotgun` that you can safely share across
+  multiple threads.
+- **`AsyncShotgun`** — an `async`/`await` version of `Shotgun` for `asyncio` programs.
+
+> **Status:** Early development (alpha). The API may change before 1.0.
 
 ## Installation
+
+Requires Python 3.10 or newer.
 
 ```bash
 pip install sg-tools
@@ -18,28 +21,63 @@ pip install sg-tools
 uv add sg-tools
 ```
 
-Requires Python 3.10+.
-
 ## Quick start
 
-`sg-tools` works with a standard `shotgun_api3.Shotgun` connection:
+### Using threads (`ThreadSafeShotgun`)
+
+Use `ThreadSafeShotgun` just like `shotgun_api3.Shotgun`, and share it safely across threads:
 
 ```python
-import shotgun_api3
+import os
+from concurrent.futures import ThreadPoolExecutor
+from sg_tools import ThreadSafeShotgun
 
-sg = shotgun_api3.Shotgun(
-    "https://yourstudio.shotgrid.autodesk.com",
-    script_name="my_script",
-    api_key="...",
-)
+with ThreadSafeShotgun(
+    os.environ["SG_URL"],
+    script_name=os.environ["SG_SCRIPT_NAME"],
+    api_key=os.environ["SG_API_KEY"],
+) as sg:
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        shots = list(
+            pool.map(
+                lambda shot_id: sg.find_one("Shot", [["id", "is", shot_id]], ["code"]),
+                [1, 2, 3],
+            )
+        )
 ```
 
-Usage examples for each tool live in the [documentation](https://austinwitherspoon.github.io/sg-tools/).
+### Using `asyncio` (`AsyncShotgun`)
+
+Use `AsyncShotgun` with `async with` and `await`:
+
+```python
+import asyncio
+import os
+from sg_tools import AsyncShotgun
+
+
+async def main() -> None:
+    async with AsyncShotgun(
+        os.environ["SG_URL"],
+        script_name=os.environ["SG_SCRIPT_NAME"],
+        api_key=os.environ["SG_API_KEY"],
+    ) as sg:
+        shots, assets = await asyncio.gather(
+            sg.find("Shot", [], ["code"]),
+            sg.find("Asset", [], ["code"]),
+        )
+        print(len(shots), len(assets))
+
+
+asyncio.run(main())
+```
 
 ## Documentation
 
-Full documentation, including an API reference and examples, is hosted on
-[GitHub Pages](https://austinwitherspoon.github.io/sg-tools/). To build it locally:
+Read the full guides and API reference on
+[GitHub Pages](https://austinwitherspoon.github.io/sg-tools/).
+
+To build the docs locally:
 
 ```bash
 uv run sphinx-build -W -b html docs docs/_build/html
@@ -47,82 +85,55 @@ uv run sphinx-build -W -b html docs docs/_build/html
 
 ## Development
 
-This project uses [uv](https://docs.astral.sh/uv/).
+This project uses [uv](https://docs.astral.sh/uv/) to manage Python and dependencies.
 
 ```bash
-uv sync                      # create .venv and install all dev dependencies
-uv run pytest                # unit tests + doctests, with coverage (must stay >= 90%)
-uv run --python 3.13 --isolated pytest   # also test on a newer Python
-uv run ruff check .          # lint (includes docstring and annotation checks)
-uv run ruff format .         # format
-uv run ty check              # type checking
+uv sync                                  # install dependencies
+uv run pytest                            # run unit tests and doctests
+uv run --python 3.13 --isolated pytest   # test on Python 3.13
+uv run ruff check .                      # check code style
+uv run ruff format .                     # format code
+uv run ty check                          # check types
 ```
 
-Unit tests run against [fake-sg](https://github.com/austinwitherspoon/fake-sg), a local
-Shotgun-compatible server; for now it is installed from a sibling checkout at `../fake-sg`.
+Unit tests use [fake-sg](https://github.com/austinwitherspoon/fake-sg), a local fake ShotGrid
+server (currently installed from `../fake-sg`).
 
-### Pre-commit
+### Pre-commit hooks
 
-[pre-commit](https://pre-commit.com/) runs ruff, ty and other checks on every commit: file
-hygiene, `uv.lock` freshness, `pyproject.toml` validation, GitHub Actions linting (actionlint)
-and security auditing (zizmor), and spell checking (typos). CI runs the same hooks.
+We use [pre-commit](https://pre-commit.com/) to run linting, formatting, type checks, and spell
+checks automatically before each commit:
 
 ```bash
 uv tool install pre-commit --with pre-commit-uv   # once per machine
 pre-commit install                                # once per clone
-pre-commit run --all-files                        # check everything by hand
-pre-commit autoupdate                             # bump hook versions
+pre-commit run --all-files                        # run all checks manually
 ```
 
 ### Integration tests
 
-Integration tests talk to a real Flow Production Tracking site and are skipped unless these
-environment variables are set:
+Integration tests talk to a real site and are skipped unless these environment variables are set:
 
-| Variable         | Description                         |
-| ---------------- | ----------------------------------- |
-| `SG_URL`         | Site URL                            |
-| `SG_SCRIPT_NAME` | API script name                     |
-| `SG_API_KEY`     | API script key                      |
+| Variable         | Description     |
+| ---------------- | --------------- |
+| `SG_URL`         | Site URL        |
+| `SG_SCRIPT_NAME` | API script name |
+| `SG_API_KEY`     | API script key  |
 
 ```bash
 uv run pytest -m integration
 ```
 
-Use a test or sandbox site: never point integration tests at production. In CI, they run
-only when the repository has `SG_URL`, `SG_SCRIPT_NAME` and `SG_API_KEY` secrets.
+Always use a test or sandbox site—never run integration tests against production.
 
-See [AGENTS.md](AGENTS.md) for the code-quality standards every change must meet.
-
-## Continuous integration
-
-GitHub Actions workflows in [`.github/workflows/`](.github/workflows):
-
-| Workflow      | Runs on                         | What it does                                                         |
-| ------------- | ------------------------------- | -------------------------------------------------------------------- |
-| `ci.yml`      | pushes to `main`, pull requests | Pre-commit hooks, tests on Python 3.10–3.14 (plus Windows/macOS), integration tests |
-| `docs.yml`    | pushes to `main`, pull requests | Builds the docs (warnings fail); deploys to GitHub Pages from `main` |
-| `release.yml` | pushing a `v*` tag              | CI, build, publish to PyPI, create or update the GitHub release      |
+See [AGENTS.md](AGENTS.md) for the coding rules and quality standards.
 
 ## Releasing
 
-1. Bump the version and commit it: `uv version --bump minor` (or `patch`, `major`, or an
-   exact version such as `uv version 1.2.0rc1`), and add a section to `docs/changelog.md`.
-2. Tag that commit `v<version>` and push the tag, **or** publish a GitHub release that creates
-   the tag. Either way `release.yml` runs.
-
-The release workflow fails if the tag doesn't match the version in `pyproject.toml`. If the
-GitHub release already exists (you created it in the UI), the workflow attaches the built
-files to it instead of creating a new one. Versions with `a`, `b`, `rc` or `dev` suffixes
-are marked as pre-releases.
-
-### One-time setup
-
-- **PyPI:** add a [trusted publisher](https://docs.pypi.org/trusted-publishers/) for project
-  `sg-tools`, with this repository, workflow `release.yml` and environment `pypi`. (Before the
-  first release, add it as a "pending publisher".) No API token is needed.
-- **GitHub:** in Settings → Pages, set *Source* to **GitHub Actions**. Optionally add
-  protection rules (such as required reviewers) to the `pypi` environment.
+1. Bump the version with `uv version --bump patch` (or `minor` / `major`) and update
+   `docs/changelog.md`.
+2. Commit the change, tag it `v<version>`, and push the tag. GitHub Actions will test, build,
+   publish to PyPI, and create the GitHub release automatically.
 
 ## License
 

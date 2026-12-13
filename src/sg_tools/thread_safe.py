@@ -1,8 +1,6 @@
 """A thread-safe version of :class:`shotgun_api3.Shotgun`.
 
-A regular ``Shotgun`` connection cannot be shared across threads. :class:`ThreadSafeShotgun`
-can: it is a ``Shotgun`` subclass that runs every API call on a background thread pool. Each
-worker thread gets its own ``Shotgun`` connection, and all of them share one login session.
+Use :class:`ThreadSafeShotgun` when multiple threads need to share one connection.
 
 Example:
     >>> from sg_tools import ThreadSafeShotgun
@@ -133,23 +131,12 @@ class _WorkerState(threading.local):
 class ThreadSafeShotgun(Shotgun):
     """A ``Shotgun`` client that is safe to share across threads.
 
-    Takes the same arguments as :class:`shotgun_api3.Shotgun`, plus ``max_workers``. Every
-    public ``Shotgun`` method (``find``, ``create``, ``update``, ``batch``, ``upload``, and so
-    on) runs on an internal thread pool and waits for the result, so it behaves just like a
-    normal ``Shotgun`` connection.
+    Works just like :class:`shotgun_api3.Shotgun`, plus a ``max_workers`` limit (default 10)
+    on how many requests run at the same time. Each worker thread uses its own connection on a
+    shared login session.
 
-    Each worker thread creates its own ``Shotgun`` connection the first time it is used, and
-    all workers share one session token. At most ``max_workers`` requests run at the same time;
-    extra calls wait for a free worker.
-
-    If the session expires, a new session token is fetched and the failed call is retried once
-    (unless the client was created with a ``session_token`` directly).
-
-    Settings changed with :meth:`add_user_agent`, :meth:`reset_user_agent`, and
-    :meth:`set_session_uuid` apply to every worker connection on its next request.
-
-    Use this class in a ``with`` block, or call :meth:`shutdown` when you are done, to stop
-    the worker threads.
+    Use it in a ``with`` block, or call :meth:`shutdown` when you are done, to stop the worker
+    threads.
 
     Args:
         base_url: URL of the site, such as ``https://example.shotgrid.autodesk.com``.

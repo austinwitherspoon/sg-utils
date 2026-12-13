@@ -1,15 +1,15 @@
 # Installation
 
-`sg-tools` requires Python 3.10 or newer.
+`sg-tools` works with Python 3.10 or newer.
 
 ```bash
 pip install sg-tools
 ```
 
-or, with [uv](https://docs.astral.sh/uv/):
+Or with [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv add sg-tools
 ```
 
-This also installs the official `shotgun_api3` client.
+This automatically installs `shotgun_api3` as well.

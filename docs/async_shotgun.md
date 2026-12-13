@@ -1,30 +1,13 @@
-# Async client
+# Using `asyncio` (`AsyncShotgun`)
 
-{class}`sg_tools.AsyncShotgun` is an `asyncio` version of `shotgun_api3.Shotgun`. It has the
-same methods, arguments, results, and exceptions, but every network call is `async` and uses
-[httpx2](https://github.com/pydantic/httpx2) so it never blocks the event loop.
+{class}`sg_tools.AsyncShotgun` is an `async` / `await` version of `shotgun_api3.Shotgun`.
 
-It reuses `shotgun_api3`'s exceptions (`shotgun_api3.Fault`, `shotgun_api3.AuthenticationFault`,
-`shotgun_api3.ShotgunError`, and so on), time zones, and filter syntax, so existing code is easy
-to port:
-
-```python
-import shotgun_api3
-
-from sg_tools import AsyncShotgun
-
-try:
-    await sg.find_one("Shot", [["id", "is", 1]])
-except shotgun_api3.Fault as error:
-    ...
-```
-
-`AsyncShotgun` can be imported from `sg_tools` or `sg_tools.async_shotgun`. Its settings class,
-{class}`~sg_tools.async_shotgun.AsyncShotgunConfig`, is in `sg_tools.async_shotgun`.
+It has the same methods, arguments, results, and exceptions as `Shotgun` (like
+`shotgun_api3.Fault` and `shotgun_api3.AuthenticationFault`), so existing code is easy to convert.
 
 ## Connecting
 
-Use `async with` so the client connects on entry and closes its connections when done:
+Use `async with` so the client connects automatically and closes cleanly when done:
 
 ```python
 import asyncio
@@ -46,16 +29,15 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-If you don't use `async with`, await {meth}`~sg_tools.AsyncShotgun.connect` (or just start making
-calls) and await {meth}`~sg_tools.AsyncShotgun.close` when finished.
+If you don't use `async with`, call `await sg.connect()` (or just start making calls) and
+`await sg.close()` when finished.
 
-All `shotgun_api3` login methods are supported: script name + API key, login + password (with
+All `shotgun_api3` login options work: `script_name` + `api_key`, `login` + `password` (with
 optional `auth_token` for 2FA), `session_token`, and `sudo_as_login`.
 
-## Running calls at the same time
+## Running queries at the same time
 
-You can share one `AsyncShotgun` across many async tasks with {func}`asyncio.gather`. At most
-`max_concurrent_requests` (10 by default) run at once so you don't overwhelm the site:
+Use {func}`asyncio.gather` to run multiple queries at once:
 
 ```python
 async with AsyncShotgun(url, script_name=name, api_key=key, max_concurrent_requests=5) as sg:
@@ -66,13 +48,12 @@ async with AsyncShotgun(url, script_name=name, api_key=key, max_concurrent_reque
     )
 ```
 
-Use each client from one event loop only.
+By default, at most 10 requests run at the same time so you don't overload the server. Change this
+with `max_concurrent_requests`. Use each client from only one event loop.
 
-## Files
+## Uploading and downloading files
 
-Uploads, thumbnails, and downloads work just like `shotgun_api3`, including direct and multipart
-uploads to S3. File reading and writing run in background threads so they don't block the event
-loop:
+File uploads, thumbnails, and downloads work just like `shotgun_api3`, with `await`:
 
 ```python
 await sg.upload("Version", version_id, "/path/to/movie.mov", field_name="sg_uploaded_movie")
@@ -80,21 +61,14 @@ await sg.upload_thumbnail("Asset", asset_id, "/path/to/thumb.png")
 data = await sg.download_attachment(attachment)
 ```
 
-## Differences from `shotgun_api3`
+## Key differences from `shotgun_api3`
 
-- **Async methods.** Every method that talks to the server must be awaited, including `close()`.
-  Local-only methods (`add_user_agent`, `reset_user_agent`, `set_session_uuid`, and
-  `get_attachment_download_url`) stay synchronous.
-- **No network calls in `__init__`.** The server is contacted on `async with`, `connect()`, or
-  the first API call. Reading `server_info` or `server_caps` before connecting raises
-  `ShotgunError`.
-- **Explicit thumbnail options.** `upload_thumbnail` and `upload_filmstrip_thumbnail` accept
-  keyword-only `display_name`, `tag_list`, and `created_at` instead of `**kwargs`.
-- **Extra keyword-only options.** `max_concurrent_requests` limits concurrent calls, and
-  `transport` accepts a custom `httpx2.AsyncBaseTransport` (such as `httpx2.MockTransport` for
-  tests).
-- **Certificates.** If `ca_certs` and `SHOTGUN_API_CACERTS` are not set, the system's default
-  certificates are used.
-- **No stored cookies.** Server responses do not store cookies on the client.
-- **Network errors.** Unrecovered network errors raise `httpx2` exceptions (such as
-  `httpx2.TransportError`) instead of `urllib`/`httplib2` errors.
+- **Use `await`:** Every method that talks to the server is `async` (including `close()`).
+  Local-only helpers (`add_user_agent`, `reset_user_agent`, `set_session_uuid`, and
+  `get_attachment_download_url`) stay regular functions.
+- **Connects lazily:** Creating `AsyncShotgun(...)` does not talk to the server yet. It connects
+  when you enter `async with`, call `await sg.connect()`, or make your first query.
+- **Extra options:** Pass `max_concurrent_requests` to limit parallel calls, or `transport` to
+  plug in a custom `httpx2` transport (useful for tests).
+- **Network errors:** Unrecovered network errors raise `httpx2` exceptions instead of `urllib`
+  errors.

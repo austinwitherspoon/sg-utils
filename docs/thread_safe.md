@@ -1,10 +1,10 @@
-# Sharing a connection across threads
+# Using threads (`ThreadSafeShotgun`)
 
-A regular `shotgun_api3.Shotgun` connection is not thread-safe. If two threads use the same
-connection at the same time, requests can fail or mix up.
+A normal `shotgun_api3.Shotgun` connection is not thread-safe. If two threads use it at the same
+time, requests can fail or return the wrong data.
 
-{class}`~sg_tools.ThreadSafeShotgun` solves this. It is a subclass of `Shotgun` that takes the
-same arguments and has the same methods, so you can drop it in anywhere a `Shotgun` is expected:
+{class}`~sg_tools.ThreadSafeShotgun` fixes this. It works just like `Shotgun`—same arguments and
+same methods—so you can use it anywhere a `Shotgun` is expected:
 
 ```python
 import os
@@ -18,17 +18,7 @@ sg = ThreadSafeShotgun(
 )
 ```
 
-## How it works
-
-- Every public `Shotgun` method (`find`, `find_one`, `create`, `update`, `batch`, `upload`,
-  `schema_read`, and so on) runs on an internal thread pool and waits for the result.
-- On the first request, the client logs in once and gets a session token.
-- Each worker thread creates its own `Shotgun` connection using that session token. Workers
-  never share connections, and all requests use the same session.
-- At most `max_workers` requests (default {data}`~sg_tools.DEFAULT_MAX_WORKERS`, 10) run at
-  once. Extra calls wait for a free worker, which helps avoid hitting the site's rate limits.
-
-## Querying from many threads
+## Running queries in parallel
 
 Share one `ThreadSafeShotgun` across all your threads:
 
@@ -42,35 +32,35 @@ def shot_code(shot_id: int) -> str | None:
 
 
 with ThreadPoolExecutor(max_workers=32) as pool:
-    codes = list(pool.map(shot_code, range(1, 1001)))
+    codes = list(pool.map(shot_code, range(1, 101)))
 ```
 
-Even with 32 caller threads, only `max_workers` requests run at the same time. You can change
-that limit when creating the client:
+Behind the scenes, `ThreadSafeShotgun` runs each call on its own pool of worker threads. Each
+worker gets its own connection, and they all share one login session.
+
+By default, at most {data}`~sg_tools.DEFAULT_MAX_WORKERS` (10) requests run at the same time so
+you don't overload the server. You can change this limit with `max_workers`:
 
 ```python
 sg = ThreadSafeShotgun(url, script_name=name, api_key=key, max_workers=4)
 ```
 
-## Sessions
+## Expired sessions
 
-Your credentials are only used to get a session token. You can also pass an existing session
-with `session_token=...`.
+If the login session expires, `ThreadSafeShotgun` automatically logs in again and retries the
+failed call once.
 
-If the session expires, the client fetches a new token and retries the failed call once. If you
-created the client with a `session_token` directly, it cannot refresh the session and raises
-{class}`~shotgun_api3.AuthenticationFault` instead.
+If you passed an existing `session_token` directly instead of credentials, it cannot log in again
+and will raise {class}`~shotgun_api3.AuthenticationFault`.
 
-## Settings and cleanup
+## Cleaning up
 
-- `add_user_agent`, `reset_user_agent`, and `set_session_uuid` apply to every worker connection
-  on its next request.
-- `close()` closes each worker's connection before its next request; connections reopen
-  automatically when needed.
-- `shutdown()` stops the worker threads. Any API call after `shutdown()` raises `RuntimeError`.
-  You can also use `with` to shut down automatically:
+Use a `with` block so the worker threads shut down automatically when you're done:
 
 ```python
 with ThreadSafeShotgun(url, script_name=name, api_key=key) as sg:
     projects = sg.find("Project", [], ["name"])
 ```
+
+If you don't use `with`, call `sg.shutdown()` when finished. Calling any method after `shutdown()`
+raises `RuntimeError`.

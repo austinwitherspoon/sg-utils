@@ -1,10 +1,7 @@
-"""An ``asyncio`` version of ``shotgun_api3.Shotgun``.
+"""An ``async`` / ``await`` version of ``shotgun_api3.Shotgun``.
 
-:class:`AsyncShotgun` has the same methods, arguments, results, and errors as
-``shotgun_api3.Shotgun``, but its network calls are ``async`` (built on ``httpx2``) so you can
-run many queries at once without blocking the event loop.
-
-:class:`AsyncShotgun` is also exported directly from :mod:`sg_tools`.
+:class:`AsyncShotgun` has the same methods and arguments as ``shotgun_api3.Shotgun``, but
+network calls are ``async`` so you can run many queries at once with ``asyncio``.
 
 Example:
     >>> from sg_tools.async_shotgun import AsyncShotgun
