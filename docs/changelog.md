@@ -11,3 +11,6 @@ All notable changes to this project are documented here. The format follows
 - `ThreadSafeShotgun`: a thread-safe `Shotgun` subclass that runs API calls on a worker thread
   pool (default 10 workers), giving each worker its own connection on a shared session.
 - Project scaffolding: packaging, documentation, tests and contributor guidelines.
+- `AsyncShotgun` (in `sg_tools.async_shotgun`, also exported from `sg_tools`): an `asyncio`
+  version of `shotgun_api3.Shotgun` built on `httpx2`, with a configurable limit on concurrent
+  requests.

@@ -24,3 +24,8 @@ print(sg_tools.__version__)
 ```
 
 To share one connection between threads, see {doc}`thread_safe`.
+
+For `asyncio` code, use {class}`sg_tools.AsyncShotgun`, which has the same API with
+awaitable methods. See [Async client](async_shotgun.md).
+
+Guides for each tool are added here as features land.

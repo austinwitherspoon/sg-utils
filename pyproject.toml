@@ -26,6 +26,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
+    "httpx2>=2.14",
     "shotgun-api3>=3.5",
 ]
 

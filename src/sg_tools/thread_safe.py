@@ -37,7 +37,7 @@ if TYPE_CHECKING:
     from typing import Protocol
 
     class _WrappedMethod(Protocol[_Params, _Result_co]):
-        """Type helper so type checkers see wrapped Shotgun methods with their original signatures."""
+        """Type helper so type checkers see wrapped Shotgun methods with their real signatures."""
 
         @overload
         def __get__(
@@ -74,7 +74,9 @@ def _wrap_method(
     """
 
     @functools.wraps(method)
-    def wrapper(self: ThreadSafeShotgun, /, *args: _Params.args, **kwargs: _Params.kwargs) -> _Result:
+    def wrapper(
+        self: ThreadSafeShotgun, /, *args: _Params.args, **kwargs: _Params.kwargs
+    ) -> _Result:
         """Run the wrapped ``Shotgun`` method on a worker thread.
 
         Args:
