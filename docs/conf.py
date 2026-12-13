@@ -24,7 +24,12 @@ autodoc_default_options = {"members": True, "show-inheritance": True}
 napoleon_google_docstring = True
 napoleon_numpy_docstring = False
 
-intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
+# shotgun_api3's docs resolve the cross-references in the Shotgun docstrings that
+# ThreadSafeShotgun reuses for its forwarded methods.
+intersphinx_mapping = {
+    "python": ("https://docs.python.org/3", None),
+    "shotgun_api3": ("https://developers.shotgridsoftware.com/python-api/", None),
+}
 
 html_theme = "furo"
 html_title = f"sg-tools {release}"

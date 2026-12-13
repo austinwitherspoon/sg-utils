@@ -8,6 +8,7 @@ Shotgun), including threaded and `asyncio`-based querying.
 
 installation
 quickstart
+thread_safe
 api
 changelog
 ```

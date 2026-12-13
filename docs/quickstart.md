@@ -23,4 +23,4 @@ import sg_tools
 print(sg_tools.__version__)
 ```
 
-Guides for each tool are added here as features land.
+To share one connection between threads, see {doc}`thread_safe`.

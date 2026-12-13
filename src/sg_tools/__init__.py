@@ -11,7 +11,9 @@ Example:
 
 from importlib.metadata import version
 
-__all__ = ["__version__"]
+from sg_tools.thread_safe import DEFAULT_MAX_WORKERS, ThreadSafeShotgun
+
+__all__ = ["DEFAULT_MAX_WORKERS", "ThreadSafeShotgun", "__version__"]
 
 __version__: str = version("sg-tools")
 """The installed version of ``sg-tools``."""

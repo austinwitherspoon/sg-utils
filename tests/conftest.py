@@ -35,6 +35,7 @@ def fake_sg_factory(fake_sg_url: str) -> Callable[[], Shotgun]:
     """
 
     def make_connection() -> Shotgun:
+        """Create a new script-authenticated connection to the fake-sg site."""
         return Shotgun(fake_sg_url, script_name=FAKE_SG_SCRIPT_NAME, api_key=FAKE_SG_API_KEY)
 
     return make_connection

@@ -49,8 +49,8 @@ Code must run unchanged on 3.10. Ruff (`target-version = "py310"`) and ty
    Avoid `Any`; use precise types, `TypedDict`, `Protocol`, generics and `collections.abc` types. The package ships `py.typed`.
    For annotations, import the client as `from shotgun_api3.shotgun import Shotgun` (it isn't
    explicitly re-exported from `shotgun_api3`).
-2. **Docstrings everywhere.** Every module, class, function and method (public and private)
-   has a Google-style docstring with `Args:`, `Returns:`, `Raises:` and `Yields:` as relevant.
+2. **Docstrings everywhere.** Every module, class, function and method (public and private),
+   including tests, fixtures and helpers in `tests/`, has a Google-style docstring with `Args:`, `Returns:`, `Raises:` and `Yields:` as relevant.
    Ruff's `D` rules enforce this.
 3. **Usage examples.** Public functions and classes include an `Example:` section. Prefer
    runnable doctests (`>>>`) that work without a live site; they run as part of `pytest`. Use

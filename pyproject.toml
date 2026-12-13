@@ -76,7 +76,7 @@ select = [
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["D", "ANN"]
+"tests/**" = ["ANN"]
 "docs/**" = ["D", "ANN"]
 
 # --- ty ---------------------------------------------------------------------
