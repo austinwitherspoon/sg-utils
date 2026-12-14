@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Pinned Copilot CLI for release notes",
+  "dependencies": {
+    "@github/copilot": "1.0.126"
+  }
+}

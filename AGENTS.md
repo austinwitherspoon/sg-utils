@@ -8,7 +8,7 @@ well-typed, and well-documented.
 - `src/sg_tools/` — library source code (helpers for Autodesk Flow Production Tracking / ShotGrid
   built on `shotgun_api3`).
 - `tests/unit/` and `tests/integration/` — unit and integration tests.
-- `docs/` — Sphinx documentation (published to GitHub Pages).
+- `docs/` — Sphinx documentation (published to GitHub Pages on release).
 - Supports **Python 3.10+**, managed with `uv`. Add packages with `uv add` or `uv add --group dev`;
   never edit `uv.lock` by hand. Keep runtime dependencies minimal.
 
@@ -24,7 +24,8 @@ uv run sphinx-build -W -b html docs docs/_build/html
 ```
 
 Never skip git hooks (`--no-verify`) and never weaken a lint or check rule—fix the code instead.
-Pin GitHub Actions to commit SHAs. Never publish to PyPI by hand (push a `v<version>` tag instead).
+Pin GitHub Actions to commit SHAs. Never publish to PyPI by hand; use the Prepare release workflow.
+The shared workflows intentionally use `@main` so both sg-tools and sg-model use the latest strategy.
 
 ## Python 3.10 compatibility
 
@@ -55,7 +56,9 @@ All code must run on Python 3.10. Avoid features added in newer versions:
 5. **Integration tests.** Put them in `tests/integration/`, mark them `@pytest.mark.integration`,
    use the `sg` fixture, and clean up anything they create.
 6. **Update docs.** Add new public APIs to `docs/api.rst`, add a short guide with examples in
-   `docs/`, and update `docs/changelog.md`.
+   `docs/`. Add noteworthy downstream-facing features, fixes, compatibility changes, and breaking changes to the
+   Unreleased section of `docs/changelog.md`. Skip internal-only changes and minor maintenance that does not affect
+   users. Use `### Added`, `### Changed`, `### Fixed`, or `### Removed` headings and concise bullet points.
 7. **Public API.** Export public names in `sg_tools/__init__.py` and list them in `__all__`. Don't
    break public APIs without a deprecation path and a changelog note.
 8. **Concurrency.** `shotgun_api3.Shotgun` is not thread-safe—give each thread its own connection.

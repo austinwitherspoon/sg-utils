@@ -144,10 +144,26 @@ See [AGENTS.md](AGENTS.md) for the coding rules and quality standards.
 
 ## Releasing
 
-1. Bump the version with `uv version --bump patch` (or `minor` / `major`) and update
-   `docs/changelog.md`.
-2. Commit the change, tag it `v<version>`, and push the tag. GitHub Actions will test, build,
-   publish to PyPI, and create the GitHub release automatically.
+1. Check that the Unreleased section in `docs/changelog.md` describes the changes users need to know about.
+2. Run the **Prepare release** workflow on `main` with a stable tag such as `v1.2.3`. Prereleases are not supported.
+   The workflow runs CI, commits the versioned changelog, pushes the commit and tag atomically, and dispatches Release.
+3. Release runs CI again on the tag, builds and publishes to PyPI, deploys the tagged docs, and attaches distributions
+   to a GitHub release draft. Review the Copilot-written notes against the included changelog before publishing the
+   draft. PyPI publication happens before that review.
+
+The tag supplies the package version; do not bump `pyproject.toml` in a commit. Configure PyPI trusted publishing
+for `release.yml` and the `pypi` environment, GitHub Pages to use Actions with the `github-pages` environment allowing
+`v*` tags, and allow Actions to write contents and dispatch workflows. Branch protection must allow the release bot
+to push the preparation commit. Copilot CLI requests use the repository owner's Copilot entitlement.
+
+The reusable CI, documentation, and release workflows in this repository are shared with sg-model from `main`.
+PyPI publishing remains in each project's release workflow because trusted publishing does not support reusable
+workflows.
+
+If preparation fails because `main` moved, rerun it from the latest `main`. If the commit and tag were pushed but
+dispatch failed, manually run **Release** at that tag. Otherwise, rerun failed jobs in the existing Release run;
+do not rerun a successful PyPI upload, as released versions are immutable. If a partial PyPI upload cannot be retried,
+investigate the published files before choosing a new version. Existing release drafts are never overwritten.
 
 The release workflow converts relative README links to absolute GitHub URLs pinned to the release
 tag before building the distributions. The checked-in README keeps relative links for local previews.

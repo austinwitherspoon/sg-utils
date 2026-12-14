@@ -56,6 +56,8 @@ repos:
     rev: v1.7.12
     hooks:
       - id: actionlint
+        # actionlint does not yet recognize GitHub's documented Copilot permission.
+        args: ["-ignore", '^unknown permission scope "copilot-requests"']
 
   # Audit GitHub Actions workflows for security problems (important: release.yml publishes).
   - repo: https://github.com/zizmorcore/zizmor-pre-commit

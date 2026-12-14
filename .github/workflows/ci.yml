@@ -78,7 +78,13 @@ jobs:
       - name: Run integration tests
         run: |
           if [ -z "$SG_URL" ]; then
-            echo "::notice::SG_* secrets are not set; skipping integration tests."
-            exit 0
+            if [ -z "$SG_SCRIPT_NAME" ] && [ -z "$SG_API_KEY" ]; then
+              echo "::notice::SG_* secrets are not set; skipping integration tests."
+              exit 0
+            fi
+          fi
+          if [ -z "$SG_URL" ] || [ -z "$SG_SCRIPT_NAME" ] || [ -z "$SG_API_KEY" ]; then
+            echo "::error::Set all three SG_* secrets for integration tests."
+            exit 1
           fi
           uv run pytest -m integration --no-cov

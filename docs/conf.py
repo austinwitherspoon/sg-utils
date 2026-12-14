@@ -6,6 +6,8 @@ project = "sg-tools"
 author = "Austin Witherspoon"
 copyright = "2026, Austin Witherspoon"
 release = _version("sg-tools")
+if release == "0.0.0":
+    release = "development"
 version = ".".join(release.split(".")[:2])
 
 extensions = [

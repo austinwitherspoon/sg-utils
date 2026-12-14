@@ -1,0 +1,22 @@
+name: Prepare release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable version tag (for example v1.2.3)
+        required: true
+        type: string
+
+jobs:
+  prepare:
+    uses: austinwitherspoon/sg-tools/.github/workflows/reusable-prepare-release.yml@main # zizmor: ignore[unpinned-uses,self-repository]
+    permissions:
+      contents: write
+      actions: write
+    with:
+      tag: ${{ inputs.tag }}
+    secrets:
+      SG_URL: ${{ secrets.SG_URL }}
+      SG_SCRIPT_NAME: ${{ secrets.SG_SCRIPT_NAME }}
+      SG_API_KEY: ${{ secrets.SG_API_KEY }}

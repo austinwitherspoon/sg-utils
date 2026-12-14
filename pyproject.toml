@@ -1,6 +1,7 @@
 [project]
 name = "sg-tools"
-version = "0.1.0"
+# The release workflow derives the distribution version from the tag.
+version = "0.0.0"
 description = "Common tools for working with Autodesk Flow Production Tracking (ShotGrid / Shotgun), including threaded and async querying."
 readme = "README.md"
 license = "Apache-2.0"
