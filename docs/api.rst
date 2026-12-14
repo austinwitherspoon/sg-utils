@@ -3,6 +3,11 @@ API reference
 
 .. automodule:: sg_tools
 
+``sg_tools.cache``
+------------------
+
+.. automodule:: sg_tools.cache
+
 ``sg_tools.async_shotgun``
 --------------------------
 

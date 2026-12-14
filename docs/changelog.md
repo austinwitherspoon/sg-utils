@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- `CachedFind` and `CachedFindOne` lazily cache queries per site and authentication identity,
+  optionally expiring results after a configurable time.
 - `ThreadSafeShotgun`: a thread-safe `Shotgun` subclass that runs API calls on a worker thread
   pool (default 10 workers), giving each worker its own connection on a shared session.
 - Project scaffolding: packaging, documentation, tests and contributor guidelines.
