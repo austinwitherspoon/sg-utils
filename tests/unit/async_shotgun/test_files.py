@@ -571,6 +571,21 @@ async def test_download_external_url_has_no_cookie(mock_sg, mock_site):
 
 
 @pytest.mark.parametrize(
+    "url",
+    [
+        "https://evil.example/q/127.0.0.1",
+        "https://127.0.0.1.evil.example/file",
+    ],
+)
+async def test_download_url_substring_does_not_get_cookie(mock_sg, mock_site, url):
+    """Download URLs that only resemble the server host do not receive the session cookie."""
+    mock_site.routes[url] = lambda request: httpx2.Response(200, content=b"x")
+    assert await mock_sg.download_attachment({"url": url}) == b"x"
+    assert "cookie" not in mock_site.requests[-1].headers
+    assert "get_session_token" not in mock_site.methods()
+
+
+@pytest.mark.parametrize(
     ("url", "status", "headers", "body", "message"),
     [
         ("/file_serve/attachment/1", 400, {}, b"", "Attachment may not exist or is a local"),

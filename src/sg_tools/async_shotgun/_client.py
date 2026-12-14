@@ -2373,7 +2373,7 @@ class AsyncShotgun:
             ShotgunFileDownloadError: If the download fails.
         """
         headers = {"user-agent": "; ".join(self._user_agents)}
-        if self.config.server and self.config.server in url:
+        if self._url_is_server(url):
             # Only the server itself gets the session cookie (not cloud storage it redirects to).
             headers["cookie"] = f"_session_id={await self.get_session_token()}"
         client = await self._get_connection()
@@ -2396,6 +2396,36 @@ class AsyncShotgun:
                 return b""
         except httpx2.TransportError as error:
             raise ShotgunFileDownloadError(f"Failed to open {url}\n{error}") from error
+
+    def _url_is_server(self, url: str) -> bool:
+        """Return whether a URL has the same origin as the configured server.
+
+        Args:
+            url: The URL to compare.
+
+        Returns:
+            ``True`` when the URL uses the same scheme, host and port as the site.
+        """
+        if not self.config.server or not self.config.scheme:
+            return False
+
+        download = urllib.parse.urlsplit(url)
+        server = urllib.parse.urlsplit(f"{self.config.scheme}://{self.config.server}")
+        if download.scheme.lower() != server.scheme.lower():
+            return False
+        if download.hostname is None or server.hostname is None:
+            return False
+        if download.hostname.lower() != server.hostname.lower():
+            return False
+
+        try:
+            download_port = download.port
+            server_port = server.port
+        except ValueError:
+            return False
+        return (download_port or {"http": 80, "https": 443}[server.scheme.lower()]) == (
+            server_port or {"http": 80, "https": 443}[server.scheme.lower()]
+        )
 
     @staticmethod
     def _download_error_message(url: str, response: httpx2.Response, body: bytes) -> str:
