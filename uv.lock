@@ -580,16 +580,18 @@ wheels = [
 
 [[package]]
 name = "fake-sg"
-source = { editable = "../fake-sg" }
-
-[package.metadata]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8" },
-    { name = "pytest-xdist", specifier = ">=3.8.0" },
-    { name = "python-dotenv", specifier = ">=1.2.4" },
-    { name = "shotgun-api3", specifier = ">=3.10.5" },
+version = "0.7.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cf/c0/b1f6a6f42449db7f79089796be7241359e64f07706bc3b64fccca31858ab/fake_sg-0.7.0.tar.gz", hash = "sha256:18a7042e55ef76bd838742865f7a0de75806465a07be76bd33a87bb97462e5ee", size = 2947256, upload-time = "2026-12-14T17:54:08.961Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3a/f3/dae18f9d85d42ccbeba4a11993a90d488f1c13e205465535c3c33897051a/fake_sg-0.7.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:89aaec3bffcad670a6fcc3f4ac1efa81c07be0611fe3c92b54db98a3270efb6f", size = 15777299, upload-time = "2026-12-14T17:53:44.247Z" },
+    { url = "https://files.pythonhosted.org/packages/27/47/4b71fa5deb425a2790f192913de6627c090683927d6db4427c429585a62a/fake_sg-0.7.0-cp310-abi3-macosx_11_0_x86_64.whl", hash = "sha256:809b6f1f8fc8db8ef2d5d9f6006b4b1c2849750906566762d43f3ba8d56feec3", size = 16428725, upload-time = "2026-12-14T17:53:47.086Z" },
+    { url = "https://files.pythonhosted.org/packages/70/5b/48cd7ea929d158d213164ad0a5dc54cbd3f0124601abc14affa9e329fbaf/fake_sg-0.7.0-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:8de95802e511bfecae16a51c017b9b54783b5de7d0bdd1b52dd6a26aa4465ee8", size = 16997062, upload-time = "2026-12-14T17:53:49.618Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/40/79e9aa4e1c9bd5629d0654d8755f4b544e8247c320e9debbf80d4110e87f/fake_sg-0.7.0-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:faecb49adb2c291a79a0b4aabc383156b6050724ff53d3bba5f2291dc46c4228", size = 17294785, upload-time = "2026-12-14T17:53:53.221Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/16/a73d537c75c2d3e3aa82d6896f738e692c3bcbc493d778720a3e20a7b529/fake_sg-0.7.0-cp310-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:6df623f7e2089100e91cea3156af9f9d680b2671a59f004837f7182bd7a7442f", size = 17145277, upload-time = "2026-12-14T17:53:56.691Z" },
+    { url = "https://files.pythonhosted.org/packages/df/ef/697b2311c72c82b4058fd56311c7062b170c109de28ff1a54cab3e9538cd/fake_sg-0.7.0-cp310-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:2daec699871afa909669e2f4f6e2db03057fa15080cd17bc9c4e77643faccb6e", size = 17831433, upload-time = "2026-12-14T17:54:00.115Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/4c/0b7e9443706ab42d95f0258230e0f7cd3ecf33eaa9a56f4b673f0bdda97d/fake_sg-0.7.0-cp310-abi3-win_amd64.whl", hash = "sha256:1d7b4b314ec190ee1a3d0eeac69a437bf714aff9872c3aff055da5ded4c17d66", size = 15457807, upload-time = "2026-12-14T17:54:03.349Z" },
+    { url = "https://files.pythonhosted.org/packages/30/f8/ddb2eccc86f66215d1224e84761b9a49600be7c89b5cbb9591305e4d3377/fake_sg-0.7.0-cp310-abi3-win_arm64.whl", hash = "sha256:2bb1c0c019ac1531066b6aa84ab17348838fffedbf85ce8c3da994874aa4c143", size = 14688477, upload-time = "2026-12-14T17:54:06.638Z" },
 ]
 
 [[package]]
@@ -1248,7 +1250,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "fake-sg", editable = "../fake-sg" },
+    { name = "fake-sg", specifier = "==0.7.0" },
     { name = "furo", specifier = ">=2024.8.6" },
     { name = "myst-parser", specifier = ">=4.0" },
     { name = "pytest", specifier = ">=8.3" },

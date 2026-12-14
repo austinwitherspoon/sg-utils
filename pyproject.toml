@@ -38,7 +38,7 @@ Issues = "https://github.com/austinwitherspoon/sg-tools/issues"
 
 [dependency-groups]
 dev = [
-    "fake-sg",
+    "fake-sg==0.7.0",
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",
@@ -117,6 +117,3 @@ exclude_also = [
     "raise NotImplementedError",
     "@overload",
 ]
-
-[tool.uv.sources]
-fake-sg = { path = "../fake-sg", editable = true }
