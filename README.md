@@ -48,7 +48,7 @@ with ThreadSafeShotgun(
 
 ### Using `asyncio` (`AsyncShotgun`)
 
-Use `AsyncShotgun` with `async with` and `await`:
+Use `AsyncShotgun` just like `shotgun_api3.Shotgun`, with `await`:
 
 ```python
 import asyncio
@@ -57,16 +57,16 @@ from sg_tools import AsyncShotgun
 
 
 async def main() -> None:
-    async with AsyncShotgun(
+    sg = AsyncShotgun(
         os.environ["SG_URL"],
         script_name=os.environ["SG_SCRIPT_NAME"],
         api_key=os.environ["SG_API_KEY"],
-    ) as sg:
-        shots, assets = await asyncio.gather(
-            sg.find("Shot", [], ["code"]),
-            sg.find("Asset", [], ["code"]),
-        )
-        print(len(shots), len(assets))
+    )
+    shots, assets = await asyncio.gather(
+        sg.find("Shot", [], ["code"]),
+        sg.find("Asset", [], ["code"]),
+    )
+    print(len(shots), len(assets))
 
 
 asyncio.run(main())

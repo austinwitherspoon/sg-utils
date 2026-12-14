@@ -10,15 +10,15 @@ Example:
 
 
         async def main() -> None:
-            async with AsyncShotgun(
+            sg = AsyncShotgun(
                 os.environ["SG_URL"],
                 script_name=os.environ["SG_SCRIPT_NAME"],
                 api_key=os.environ["SG_API_KEY"],
-            ) as sg:
-                shots, assets = await asyncio.gather(
-                    sg.find("Shot", [], ["code"]),
-                    sg.find("Asset", [], ["code"]),
-                )
+            )
+            shots, assets = await asyncio.gather(
+                sg.find("Shot", [], ["code"]),
+                sg.find("Asset", [], ["code"]),
+            )
 
 
         asyncio.run(main())
@@ -206,9 +206,8 @@ class AsyncShotgun:
     Has the same methods, arguments, results, and errors as :class:`shotgun_api3.Shotgun`,
     with ``async`` network calls so you can run many queries at once using :func:`asyncio.gather`.
 
-    Use ``async with`` so the client connects on entry and closes cleanly when done. At most
-    ``max_concurrent_requests`` (default 10) run at the same time. Use each client from one
-    event loop only.
+    At most ``max_concurrent_requests`` (default 10) run at the same time. Use each client from
+    one event loop only.
 
     Attributes:
         config: Settings for timeouts, retries, and connection options.
@@ -222,14 +221,14 @@ class AsyncShotgun:
 
             from sg_tools import AsyncShotgun
 
-            async with AsyncShotgun(
+            sg = AsyncShotgun(
                 os.environ["SG_URL"],
                 script_name=os.environ["SG_SCRIPT_NAME"],
                 api_key=os.environ["SG_API_KEY"],
-            ) as sg:
-                project = await sg.create("Project", {"name": "Demo"})
-                shot = await sg.create("Shot", {"code": "sh010", "project": project})
-                found = await sg.find_one("Shot", [["id", "is", shot["id"]]], ["code"])
+            )
+            project = await sg.create("Project", {"name": "Demo"})
+            shot = await sg.create("Shot", {"code": "sh010", "project": project})
+            found = await sg.find_one("Shot", [["id", "is", shot["id"]]], ["code"])
     """
 
     _MULTIPART_UPLOAD_CHUNK_SIZE = 20_000_000

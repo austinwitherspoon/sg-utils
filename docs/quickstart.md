@@ -41,13 +41,13 @@ from sg_tools import AsyncShotgun
 
 
 async def main() -> None:
-    async with AsyncShotgun(
+    sg = AsyncShotgun(
         os.environ["SG_URL"],
         script_name=os.environ["SG_SCRIPT_NAME"],
         api_key=os.environ["SG_API_KEY"],
-    ) as sg:
-        shots = await sg.find("Shot", [], ["code"])
-        print(len(shots))
+    )
+    shots = await sg.find("Shot", [], ["code"])
+    print(len(shots))
 
 
 asyncio.run(main())
