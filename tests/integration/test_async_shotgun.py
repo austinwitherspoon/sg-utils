@@ -48,7 +48,7 @@ async def test_async_create_update_delete_round_trip(sg: Shotgun) -> None:
         asset = await asg.create(
             "Asset",
             {
-                "code": "sg-tools async integration",
+                "code": "sg-utils async integration",
                 "project": {"type": "Project", "id": project["id"]},
             },
         )

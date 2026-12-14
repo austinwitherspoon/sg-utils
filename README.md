@@ -1,8 +1,8 @@
-<img src="./docs/sg-tools-social-preview.png" alt="sg-tools social preview" width="100%">
+<img src="./docs/sg-utils-social-preview.png" alt="sg-utils social preview" width="100%">
 
-[Documentation](https://austinwitherspoon.github.io/sg-tools/) |
-[Releases](https://github.com/austinwitherspoon/sg-tools/releases) |
-[PyPI](https://pypi.org/project/sg-tools/)
+[Documentation](https://austinwitherspoon.github.io/sg-utils/) |
+[Releases](https://github.com/austinwitherspoon/sg-utils/releases) |
+[PyPI](https://pypi.org/project/sg-utils/)
 
 If you find this project useful you may also be interested in these:
 
@@ -12,11 +12,11 @@ with 100% API compatibility for better unit tests.
 **[sg-model](https://github.com/austinwitherspoon/sg-model)**: Pydantic powered ORM for Shotgun.
 More convenient and safer shotgun queries.
 
-# sg-tools
+# sg-utils
 
 Useful Python utilities for Shotgun / Shotgrid / Flow PT.
 
-`sg-tools` builds on the official [`shotgun_api3`](https://github.com/shotgunsoftware/python-api)
+`sg-utils` builds on the official [`shotgun_api3`](https://github.com/shotgunsoftware/python-api)
 library and adds two main tools so you can run many requests at once instead of one by one:
 
 - **`ThreadSafeShotgun`** — a drop-in replacement for `Shotgun` that you can safely share across
@@ -30,9 +30,9 @@ library and adds two main tools so you can run many requests at once instead of 
 Requires Python 3.10 or newer.
 
 ```bash
-pip install sg-tools
+pip install sg-utils
 # or
-uv add sg-tools
+uv add sg-utils
 ```
 
 ## Quick start
@@ -89,7 +89,7 @@ asyncio.run(main())
 ## Documentation
 
 Read the full guides and API reference on
-[GitHub Pages](https://austinwitherspoon.github.io/sg-tools/).
+[GitHub Pages](https://austinwitherspoon.github.io/sg-utils/).
 
 To build the docs locally:
 

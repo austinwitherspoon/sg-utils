@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidelines for anyone (humans or AI agents) working on `sg-tools`. Keep code clear, simple,
+Guidelines for anyone (humans or AI agents) working on `sg-utils`. Keep code clear, simple,
 well-typed, and well-documented.
 
 ## Project layout
@@ -25,7 +25,7 @@ uv run sphinx-build -W -b html docs docs/_build/html
 
 Never skip git hooks (`--no-verify`) and never weaken a lint or check rule—fix the code instead.
 Pin GitHub Actions to commit SHAs. Never publish to PyPI by hand; use the Prepare release workflow.
-The shared workflows intentionally use `@main` so both sg-tools and sg-model use the latest strategy.
+The shared workflows intentionally use `@main` so both sg-utils and sg-model use the latest strategy.
 
 ## Python 3.10 compatibility
 

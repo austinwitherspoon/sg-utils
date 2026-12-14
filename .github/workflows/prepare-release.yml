@@ -10,7 +10,7 @@ on:
 
 jobs:
   prepare:
-    uses: austinwitherspoon/sg-tools/.github/workflows/reusable-prepare-release.yml@main # zizmor: ignore[unpinned-uses,self-repository]
+    uses: austinwitherspoon/sg-utils/.github/workflows/reusable-prepare-release.yml@main # zizmor: ignore[unpinned-uses,self-repository]
     permissions:
       contents: write
       actions: write

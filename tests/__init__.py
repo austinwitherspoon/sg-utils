@@ -1,1 +1,1 @@
-"""Test suite for sg-tools."""
+"""Test suite for sg-utils."""

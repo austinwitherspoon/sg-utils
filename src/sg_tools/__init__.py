@@ -25,5 +25,5 @@ __all__ = [
     "__version__",
 ]
 
-__version__: str = version("sg-tools")
-"""The installed version of ``sg-tools``."""
+__version__: str = version("sg-utils")
+"""The installed version of ``sg-utils``."""

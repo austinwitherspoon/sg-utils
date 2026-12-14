@@ -9,7 +9,7 @@ concurrency:
 
 jobs:
   build:
-    uses: austinwitherspoon/sg-tools/.github/workflows/reusable-release-build.yml@main # zizmor: ignore[unpinned-uses,self-repository]
+    uses: austinwitherspoon/sg-utils/.github/workflows/reusable-release-build.yml@main # zizmor: ignore[unpinned-uses,self-repository]
     permissions:
       contents: write
       copilot-requests: write
@@ -37,7 +37,7 @@ jobs:
 
   finish:
     needs: pypi
-    uses: austinwitherspoon/sg-tools/.github/workflows/reusable-release-finish.yml@main # zizmor: ignore[unpinned-uses,self-repository]
+    uses: austinwitherspoon/sg-utils/.github/workflows/reusable-release-finish.yml@main # zizmor: ignore[unpinned-uses,self-repository]
     permissions:
       contents: write
       pages: write

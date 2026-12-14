@@ -40,7 +40,7 @@ jobs:
 
   ci:
     needs: validate
-    uses: austinwitherspoon/sg-tools/.github/workflows/ci.yml@main # zizmor: ignore[unpinned-uses]
+    uses: austinwitherspoon/sg-utils/.github/workflows/ci.yml@main # zizmor: ignore[unpinned-uses]
     secrets:
       SG_URL: ${{ secrets.SG_URL }}
       SG_SCRIPT_NAME: ${{ secrets.SG_SCRIPT_NAME }}

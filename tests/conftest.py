@@ -1,4 +1,4 @@
-"""Shared pytest fixtures for sg-tools tests.
+"""Shared pytest fixtures for sg-utils tests.
 
 Unit tests run against `fake-sg <https://github.com/austinwitherspoon/fake-sg>`_, a local
 Shotgun-compatible server. Each test gets its own fresh, empty, in-memory site, and talks to it

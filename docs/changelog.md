@@ -1,6 +1,6 @@
 # Changelog
 
-All notable downstream changes to sg-tools are listed here.
+All notable downstream changes to sg-utils are listed here.
 
 ## Unreleased
 

@@ -7,7 +7,7 @@ import sg_tools
 
 def test_version_matches_metadata() -> None:
     """__version__ matches the installed package metadata."""
-    assert sg_tools.__version__ == version("sg-tools")
+    assert sg_tools.__version__ == version("sg-utils")
 
 
 def test_version_is_exported() -> None:

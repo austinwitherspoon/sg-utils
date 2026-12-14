@@ -174,7 +174,7 @@ def test_user_agent_methods():
     """add_user_agent() and reset_user_agent() change the user agent sent."""
     sg = AsyncShotgun(URL, connect=False)
     default = list(sg._user_agents)
-    assert default[0].startswith("shotgun-json (sg-tools ")
+    assert default[0].startswith("shotgun-json (sg-utils ")
     assert default[1].startswith(f"Python {sg.client_caps.py_version} (")
     assert default[2].startswith("ssl ")
     sg.add_user_agent("my_tool 1.0")

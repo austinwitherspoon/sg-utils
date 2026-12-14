@@ -1,11 +1,11 @@
-"""Sphinx configuration for sg-tools."""
+"""Sphinx configuration for sg-utils."""
 
 from importlib.metadata import version as _version
 
-project = "sg-tools"
+project = "sg-utils"
 author = "Austin Witherspoon"
 copyright = "2026, Austin Witherspoon"
-release = _version("sg-tools")
+release = _version("sg-utils")
 if release == "0.0.0":
     release = "development"
 version = ".".join(release.split(".")[:2])
@@ -34,4 +34,4 @@ intersphinx_mapping = {
 }
 
 html_theme = "furo"
-html_title = f"sg-tools {release}"
+html_title = f"sg-utils {release}"

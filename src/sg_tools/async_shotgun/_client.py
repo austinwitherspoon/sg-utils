@@ -75,7 +75,7 @@ __all__ = ["AsyncShotgun"]
 
 LOG = logging.getLogger(__name__)
 
-_SG_TOOLS_VERSION = importlib.metadata.version("sg-tools")
+_SG_UTILS_VERSION = importlib.metadata.version("sg-utils")
 
 DEFAULT_MAX_CONCURRENT_REQUESTS = 10
 """Default maximum number of requests running at the same time."""
@@ -1645,7 +1645,7 @@ class AsyncShotgun:
         """
         platform = (self.client_caps.platform or "Unknown").capitalize()
         self._user_agents = [
-            f"shotgun-json (sg-tools {_SG_TOOLS_VERSION})",
+            f"shotgun-json (sg-utils {_SG_UTILS_VERSION})",
             f"Python {self.client_caps.py_version} ({platform})",
             f"ssl {self.client_caps.ssl_version}",
         ]

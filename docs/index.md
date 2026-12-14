@@ -1,10 +1,10 @@
-<img src="sg-tools-social-preview.png" alt="sg-tools social preview" width="100%">
+<img src="sg-utils-social-preview.png" alt="sg-utils social preview" width="100%">
 
-# sg-tools
+# sg-utils
 
 Simple Python tools for **Autodesk Flow Production Tracking** (formerly ShotGrid / Shotgun).
 
-`sg-tools` builds on the official `shotgun_api3` library so you can run many requests at once:
+`sg-utils` builds on the official `shotgun_api3` library so you can run many requests at once:
 
 - {doc}`thread_safe` — share one connection safely across multiple threads.
 - {doc}`async_shotgun` — use `async` / `await` with `asyncio`.
