@@ -1,4 +1,7 @@
-<img src="sg-utils-social-preview.png" alt="sg-utils social preview" width="100%">
+```{image} sg-utils-social-preview.png
+:alt: sg-utils social preview
+:width: 100%
+```
 
 # sg-utils
 
