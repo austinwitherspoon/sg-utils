@@ -83,6 +83,7 @@ jobs:
           python .shared-workflows/.github/scripts/release_changelog.py prepare "$TAG" docs/changelog.md
           python .shared-workflows/.github/scripts/release_changelog.py extract "$TAG" docs/changelog.md
           uv sync --locked
+          uvx --with pre-commit-uv==4.4.5 pre-commit@4.7.0 run --files docs/changelog.md --show-diff-on-failure
           uv run sphinx-build -W --keep-going -b html docs docs/_build/html
       - name: Commit and tag atomically
         run: |

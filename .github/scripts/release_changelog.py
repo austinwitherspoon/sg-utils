@@ -34,9 +34,10 @@ def prepare(changelog: str, tag: str, date: str) -> str:
     entries = changelog[match.end() : end].strip()
     if not re.search(r"^\s*[-*] \S", entries, re.MULTILINE):
         raise ValueError("Unreleased must contain at least one changelog entry.")
+    separator = "\n\n" if end < len(changelog) else "\n"
     return (
         changelog[: match.start()]
-        + f"## Unreleased\n\n## {version} - {date}\n\n{entries}\n\n"
+        + f"## Unreleased\n\n## {version} - {date}\n\n{entries}{separator}"
         + changelog[end:]
     )
 

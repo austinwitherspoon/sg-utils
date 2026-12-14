@@ -9,4 +9,3 @@ All notable downstream changes to sg-utils are listed here.
 ### Added
 
 - Initial release of `CachedFind`, `CachedFindOne`, `ThreadSafeShotgun`, and `AsyncShotgun`.
-

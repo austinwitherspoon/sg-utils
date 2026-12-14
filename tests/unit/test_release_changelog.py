@@ -31,10 +31,22 @@ def test_prepare_and_extract_preserve_other_versions(tmp_path: Path) -> None:
     assert result.returncode == 0, result.stderr
     content = changelog.read_text(encoding="utf-8")
     assert "## Unreleased\n\n## 1.1.0 - " in content
+    assert "- Fix a bug.\n\n## 1.0.0" in content
     assert "## 1.0.0 - 2026-01-01\n\n- Old change." in content
     result = run_changelog("extract", "v1.1.0", changelog)
     assert result.returncode == 0, result.stderr
     assert result.stdout == "### Fixed\n\n- Fix a bug.\n"
+
+
+def test_prepare_first_release_has_single_final_newline(tmp_path: Path) -> None:
+    """Write a properly terminated changelog when there are no older releases."""
+    changelog = tmp_path / "changelog.md"
+    changelog.write_text(
+        "# Changelog\n\n## Unreleased\n\n### Added\n\n- Entry.\n", encoding="utf-8"
+    )
+    result = run_changelog("prepare", "v1.0.0", changelog)
+    assert result.returncode == 0, result.stderr
+    assert changelog.read_text(encoding="utf-8").endswith("- Entry.\n")
 
 
 @pytest.mark.parametrize(
