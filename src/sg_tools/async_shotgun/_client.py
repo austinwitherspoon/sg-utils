@@ -565,14 +565,19 @@ class AsyncShotgun:
         if client is not None and self._transport is None:
             await client.aclose()
 
-    async def _get_connection(self) -> httpx2.AsyncClient:
+    async def _get_connection(self, replace_stale: bool = False) -> httpx2.AsyncClient:
         """Return the HTTP client, creating it (or replacing a stale one) as needed.
+
+        Args:
+            replace_stale: Replace an idle client while the current request slot is in flight.
 
         Returns:
             The HTTP client.
         """
         async with self._connection_lock:
-            if self._client is not None and self._is_connection_stale():
+            if self._client is not None and self._is_connection_stale(
+                allow_current_request=replace_stale
+            ):
                 LOG.debug(
                     "Connection has been idle for more than %s seconds, reconnecting.",
                     self.config.max_connection_idle_secs,
@@ -614,15 +619,23 @@ class AsyncShotgun:
             transport=transport, cookies=cookies, trust_env=False, follow_redirects=False
         )
 
-    def _is_connection_stale(self) -> bool:
+    def _is_connection_stale(self, allow_current_request: bool = False) -> bool:
         """Return whether the idle connections should be replaced instead of reused.
 
+        Args:
+            allow_current_request: Allow replacement when only the current request is in flight.
+
         Returns:
-            ``True`` if nothing is in flight and the client has been idle for at least
+            ``True`` if no other request is in flight and the client has been idle for at least
             ``config.max_connection_idle_secs``.
         """
         max_idle = self.config.max_connection_idle_secs
-        if not max_idle or self._connection_last_used is None or self._in_flight:
+        if not max_idle or self._connection_last_used is None:
+            return False
+        if allow_current_request:
+            if self._in_flight > 1:
+                return False
+        elif self._in_flight:
             return False
         return (time.monotonic() - self._connection_last_used) >= max_idle
 
@@ -2376,24 +2389,24 @@ class AsyncShotgun:
         if self._url_is_server(url):
             # Only the server itself gets the session cookie (not cloud storage it redirects to).
             headers["cookie"] = f"_session_id={await self.get_session_token()}"
-        client = await self._get_connection()
         try:
             async with (
                 self._request_slot(),
-                client.stream(
-                    "GET", url, headers=headers, timeout=self._timeout(), follow_redirects=True
-                ) as response,
             ):
-                if response.status_code >= 400:
-                    body = await response.aread()
-                    raise ShotgunFileDownloadError(
-                        self._download_error_message(url, response, body)
-                    )
-                if handle is None:
-                    return await response.aread()
-                async for chunk in response.aiter_bytes():
-                    await asyncio.to_thread(handle.write, chunk)
-                return b""
+                client = await self._get_connection(replace_stale=True)
+                async with client.stream(
+                    "GET", url, headers=headers, timeout=self._timeout(), follow_redirects=True
+                ) as response:
+                    if response.status_code >= 400:
+                        body = await response.aread()
+                        raise ShotgunFileDownloadError(
+                            self._download_error_message(url, response, body)
+                        )
+                    if handle is None:
+                        return await response.aread()
+                    async for chunk in response.aiter_bytes():
+                        await asyncio.to_thread(handle.write, chunk)
+                    return b""
         except httpx2.TransportError as error:
             raise ShotgunFileDownloadError(f"Failed to open {url}\n{error}") from error
 
@@ -3200,8 +3213,8 @@ class AsyncShotgun:
         """
         url = self._url(path)
         LOG.debug("Request is %s:%s", verb, url)
-        client = await self._get_connection()
         async with self._request_slot():
+            client = await self._get_connection(replace_stale=True)
             response = await client.request(
                 verb, url, content=body, headers=headers, timeout=self._timeout()
             )

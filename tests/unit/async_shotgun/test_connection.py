@@ -478,3 +478,33 @@ async def test_failed_request_keeps_connections_used_by_others(mock_sg_factory):
     with pytest.raises(httpx2.ConnectError):
         await sg._make_call("GET", "/", None, None)
     assert sg._client is client
+
+
+async def test_queued_request_reopens_closed_connection(mock_sg_factory, mock_site):
+    """A queued request reconnects after another request closes the shared client."""
+    attempts = 0
+    fail_requests = False
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        nonlocal attempts
+        attempts += 1
+        if fail_requests and attempts == 1:
+            raise httpx2.ConnectError("refused")
+        return mock_site.handle(request)
+
+    mock_site.rpc["read"] = lambda params: {"entities": [], "paging_info": {}}
+    sg = mock_sg_factory(
+        max_concurrent_requests=1,
+        transport=httpx2.MockTransport(handler),
+    )
+    await sg.connect()
+    attempts = 0
+    fail_requests = True
+
+    results = await asyncio.gather(
+        sg.find("Shot", [], limit=1),
+        sg.find("Asset", [], limit=1),
+        return_exceptions=True,
+    )
+    assert sum(isinstance(result, httpx2.ConnectError) for result in results) == 1
+    assert sum(isinstance(result, list) for result in results) == 1
