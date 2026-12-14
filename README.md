@@ -1,6 +1,16 @@
-[Documentation](https://austinwitherspoon.github.io/sg-tools/)
-
 <img src="./docs/sg-tools-social-preview.png" alt="sg-tools social preview" width="100%">
+
+[Documentation](https://austinwitherspoon.github.io/sg-tools/) |
+[Releases](https://github.com/austinwitherspoon/sg-tools/releases) |
+[PyPI](https://pypi.org/project/sg-tools/)
+
+If you find this project useful you may also be interested in these:
+
+**[fake-sg](https://github.com/austinwitherspoon/fake-sg)**: A better mockgun. Shotgun emulator
+with 100% API compatibility for better unit tests.
+
+**[sg-model](https://github.com/austinwitherspoon/sg-model)**: Pydantic powered ORM for Shotgun.
+More convenient and safer shotgun queries.
 
 # sg-tools
 
