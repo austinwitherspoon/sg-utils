@@ -1,3 +1,5 @@
+<img src="sg-tools-social-preview.png" alt="sg-tools social preview" width="100%">
+
 # sg-tools
 
 Simple Python tools for **Autodesk Flow Production Tracking** (formerly ShotGrid / Shotgun).

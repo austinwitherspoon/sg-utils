@@ -1,6 +1,10 @@
+[Documentation](https://austinwitherspoon.github.io/sg-tools/)
+
+<img src="./docs/sg-tools-social-preview.png" alt="sg-tools social preview" width="100%">
+
 # sg-tools
 
-Simple Python helpers for **Autodesk Flow Production Tracking** (formerly ShotGrid / Shotgun).
+Useful Python utilities for Shotgun / Shotgrid / Flow PT.
 
 `sg-tools` builds on the official [`shotgun_api3`](https://github.com/shotgunsoftware/python-api)
 library and adds two main tools so you can run many requests at once instead of one by one:
@@ -134,6 +138,9 @@ See [AGENTS.md](AGENTS.md) for the coding rules and quality standards.
    `docs/changelog.md`.
 2. Commit the change, tag it `v<version>`, and push the tag. GitHub Actions will test, build,
    publish to PyPI, and create the GitHub release automatically.
+
+The release workflow converts relative README links to absolute GitHub URLs pinned to the release
+tag before building the distributions. The checked-in README keeps relative links for local previews.
 
 ## License
 

@@ -53,6 +53,13 @@ jobs:
           else
             echo "prerelease=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Bake README links for PyPI
+        run: |
+          sed -i \
+            -e "s|src=\"./docs/sg-tools-social-preview.png\"|src=\"https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME}/docs/sg-tools-social-preview.png\"|g" \
+            -e "s|](AGENTS.md)|](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/AGENTS.md)|g" \
+            -e "s|](LICENSE)|](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/LICENSE)|g" \
+            README.md
       - run: uv build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
