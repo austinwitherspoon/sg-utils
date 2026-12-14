@@ -1,9 +1,9 @@
-"""Shared type aliases for :class:`~sg_tools.AsyncShotgun`.
+"""Shared type aliases for :class:`~sg_utils.AsyncShotgun`.
 
 Records returned by the server are plain dictionaries whose fields depend on your site's schema.
 
 Example:
-    >>> from sg_tools.async_shotgun._types import Entity
+    >>> from sg_utils.async_shotgun._types import Entity
     >>> shot: Entity = {"type": "Shot", "id": 1, "code": "sh010"}
     >>> shot["code"]
     'sh010'

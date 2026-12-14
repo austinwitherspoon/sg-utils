@@ -1,6 +1,6 @@
 # Using `asyncio` (`AsyncShotgun`)
 
-{class}`sg_tools.AsyncShotgun` is an `async` / `await` version of `shotgun_api3.Shotgun`.
+{class}`sg_utils.AsyncShotgun` is an `async` / `await` version of `shotgun_api3.Shotgun`.
 
 It has the same methods, arguments, results, and exceptions as `Shotgun` (like
 `shotgun_api3.Fault` and `shotgun_api3.AuthenticationFault`), so existing code is easy to convert.
@@ -13,7 +13,7 @@ Create an `AsyncShotgun` client just like `shotgun_api3.Shotgun` and `await` its
 import asyncio
 import os
 
-from sg_tools import AsyncShotgun
+from sg_utils import AsyncShotgun
 
 
 async def main() -> None:

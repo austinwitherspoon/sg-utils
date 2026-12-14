@@ -4,7 +4,7 @@ import pytest
 import shotgun_api3.shotgun
 from shotgun_api3.shotgun import ClientCapabilities, ShotgunError
 
-from sg_tools import AsyncShotgun
+from sg_utils import AsyncShotgun
 
 URL = "https://example.shotgrid.autodesk.com"
 

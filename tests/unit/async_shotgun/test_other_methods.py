@@ -6,7 +6,7 @@ import pytest
 from fake_sg import start_server
 from shotgun_api3.shotgun import Fault, ShotgunError
 
-from sg_tools import AsyncShotgun
+from sg_utils import AsyncShotgun
 
 
 @pytest.fixture

@@ -5,7 +5,7 @@ well-typed, and well-documented.
 
 ## Project layout
 
-- `src/sg_tools/` — library source code (helpers for Autodesk Flow Production Tracking / ShotGrid
+- `src/sg_utils/` — library source code (helpers for Autodesk Flow Production Tracking / ShotGrid
   built on `shotgun_api3`).
 - `tests/unit/` and `tests/integration/` — unit and integration tests.
 - `docs/` — Sphinx documentation (published to GitHub Pages on release).
@@ -59,7 +59,7 @@ All code must run on Python 3.10. Avoid features added in newer versions:
    `docs/`. Add noteworthy downstream-facing features, fixes, compatibility changes, and breaking changes to the
    Unreleased section of `docs/changelog.md`. Skip internal-only changes and minor maintenance that does not affect
    users. Use `### Added`, `### Changed`, `### Fixed`, or `### Removed` headings and concise bullet points.
-7. **Public API.** Export public names in `sg_tools/__init__.py` and list them in `__all__`. Don't
+7. **Public API.** Export public names in `sg_utils/__init__.py` and list them in `__all__`. Don't
    break public APIs without a deprecation path and a changelog note.
 8. **Concurrency.** `shotgun_api3.Shotgun` is not thread-safe—give each thread its own connection.
    Async code must not block the event loop. Always limit concurrent requests to avoid rate limits.

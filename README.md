@@ -44,7 +44,7 @@ Use `ThreadSafeShotgun` just like `shotgun_api3.Shotgun`, and share it safely ac
 ```python
 import os
 from concurrent.futures import ThreadPoolExecutor
-from sg_tools import ThreadSafeShotgun
+from sg_utils import ThreadSafeShotgun
 
 with ThreadSafeShotgun(
     os.environ["SG_URL"],
@@ -67,7 +67,7 @@ Use `AsyncShotgun` just like `shotgun_api3.Shotgun`, with `await`:
 ```python
 import asyncio
 import os
-from sg_tools import AsyncShotgun
+from sg_utils import AsyncShotgun
 
 
 async def main() -> None:

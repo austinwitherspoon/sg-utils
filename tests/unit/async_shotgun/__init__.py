@@ -1,1 +1,1 @@
-"""Unit tests for sg_tools.async_shotgun."""
+"""Unit tests for sg_utils.async_shotgun."""

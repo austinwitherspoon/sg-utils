@@ -1,18 +1,18 @@
 API reference
 =============
 
-.. automodule:: sg_tools
+.. automodule:: sg_utils
 
-``sg_tools.cache``
+``sg_utils.cache``
 ------------------
 
-.. automodule:: sg_tools.cache
+.. automodule:: sg_utils.cache
 
-``sg_tools.async_shotgun``
+``sg_utils.async_shotgun``
 --------------------------
 
-:class:`~sg_tools.AsyncShotgun` is also importable from ``sg_tools.async_shotgun``, along with:
+:class:`~sg_utils.AsyncShotgun` is also importable from ``sg_utils.async_shotgun``, along with:
 
-.. autoclass:: sg_tools.async_shotgun.AsyncShotgunConfig
+.. autoclass:: sg_utils.async_shotgun.AsyncShotgunConfig
 
-.. autodata:: sg_tools.async_shotgun.DEFAULT_MAX_CONCURRENT_REQUESTS
+.. autodata:: sg_utils.async_shotgun.DEFAULT_MAX_CONCURRENT_REQUESTS

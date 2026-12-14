@@ -5,8 +5,8 @@ import socket
 
 from shotgun_api3.shotgun import SG_TIMEZONE
 
-from sg_tools.async_shotgun import AsyncShotgunConfig, _http
-from sg_tools.async_shotgun._transform import (
+from sg_utils.async_shotgun import AsyncShotgunConfig, _http
+from sg_utils.async_shotgun._transform import (
     dict_to_extra_data,
     dict_to_list,
     transform_inbound,

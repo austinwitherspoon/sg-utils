@@ -2,7 +2,7 @@
 
 Example:
     >>> import datetime
-    >>> from sg_tools.async_shotgun._transform import transform_outbound
+    >>> from sg_utils.async_shotgun._transform import transform_outbound
     >>> transform_outbound({"due": datetime.date(2024, 5, 1)}, convert_to_utc=False)
     {'due': '2024-05-01'}
 """
@@ -13,7 +13,7 @@ from typing import Any
 
 from shotgun_api3.shotgun import SG_TIMEZONE, Shotgun
 
-from sg_tools.async_shotgun._types import JSONValue
+from sg_utils.async_shotgun._types import JSONValue
 
 __all__ = [
     "dict_to_extra_data",
@@ -39,7 +39,7 @@ def visit_data(data: JSONValue, visitor: Callable[[JSONValue], JSONValue]) -> JS
         A copy of ``data`` with each value transformed.
 
     Example:
-        >>> from sg_tools.async_shotgun._transform import visit_data
+        >>> from sg_utils.async_shotgun._transform import visit_data
         >>> visit_data({"a": [1, 2]}, lambda value: value * 10)
         {'a': [10, 20]}
     """
@@ -70,7 +70,7 @@ def transform_outbound(data: JSONValue, convert_to_utc: bool) -> JSONValue:
 
     Example:
         >>> import datetime
-        >>> from sg_tools.async_shotgun._transform import transform_outbound
+        >>> from sg_utils.async_shotgun._transform import transform_outbound
         >>> transform_outbound([datetime.datetime(2024, 5, 1, 9, 30)], convert_to_utc=False)
         ['2024-05-01T09:30:00Z']
     """
@@ -115,7 +115,7 @@ def transform_inbound(data: JSONValue, convert_to_utc: bool) -> JSONValue:
         The converted value.
 
     Example:
-        >>> from sg_tools.async_shotgun._transform import transform_inbound
+        >>> from sg_utils.async_shotgun._transform import transform_inbound
         >>> transform_inbound({"at": "2024-05-01T09:30:00Z"}, convert_to_utc=False)
         {'at': datetime.datetime(2024, 5, 1, 9, 30)}
     """
@@ -152,7 +152,7 @@ def dict_to_list(
         A list with one dictionary per item of ``d``.
 
     Example:
-        >>> from sg_tools.async_shotgun._transform import dict_to_list
+        >>> from sg_utils.async_shotgun._transform import dict_to_list
         >>> dict_to_list({"code": "sh010"}, extra_data={"code": {"mode": "set"}})
         [{'field_name': 'code', 'value': 'sh010', 'mode': 'set'}]
     """
@@ -177,7 +177,7 @@ def dict_to_extra_data(
         The converted dictionary.
 
     Example:
-        >>> from sg_tools.async_shotgun._transform import dict_to_extra_data
+        >>> from sg_utils.async_shotgun._transform import dict_to_extra_data
         >>> dict_to_extra_data({"shots": "add"}, "multi_entity_update_mode")
         {'shots': {'multi_entity_update_mode': 'add'}}
     """

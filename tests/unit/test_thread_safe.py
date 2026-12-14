@@ -1,4 +1,4 @@
-"""Unit tests for ``sg_tools.thread_safe`` using fake-sg."""
+"""Unit tests for ``sg_utils.thread_safe`` using fake-sg."""
 
 import inspect
 import threading
@@ -10,7 +10,7 @@ from unittest import mock
 import pytest
 from shotgun_api3.shotgun import AuthenticationFault, Fault, ServerCapabilities, Shotgun
 
-from sg_tools import DEFAULT_MAX_WORKERS, ThreadSafeShotgun
+from sg_utils import DEFAULT_MAX_WORKERS, ThreadSafeShotgun
 from tests.conftest import FAKE_SG_API_KEY, FAKE_SG_SCRIPT_NAME
 
 # Public Shotgun attributes that should not be wrapped to run on the thread pool.

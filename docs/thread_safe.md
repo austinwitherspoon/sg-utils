@@ -3,13 +3,13 @@
 A normal `shotgun_api3.Shotgun` connection is not thread-safe. If two threads use it at the same
 time, requests can fail or return the wrong data.
 
-{class}`~sg_tools.ThreadSafeShotgun` fixes this. It works just like `Shotgun`—same arguments and
+{class}`~sg_utils.ThreadSafeShotgun` fixes this. It works just like `Shotgun`—same arguments and
 same methods—so you can use it anywhere a `Shotgun` is expected:
 
 ```python
 import os
 
-from sg_tools import ThreadSafeShotgun
+from sg_utils import ThreadSafeShotgun
 
 sg = ThreadSafeShotgun(
     os.environ["SG_URL"],
@@ -38,7 +38,7 @@ with ThreadPoolExecutor(max_workers=32) as pool:
 Behind the scenes, `ThreadSafeShotgun` runs each call on its own pool of worker threads. Each
 worker gets its own connection, and they all share one login session.
 
-By default, at most {data}`~sg_tools.DEFAULT_MAX_WORKERS` (10) requests run at the same time so
+By default, at most {data}`~sg_utils.DEFAULT_MAX_WORKERS` (10) requests run at the same time so
 you don't overload the server. You can change this limit with `max_workers`:
 
 ```python

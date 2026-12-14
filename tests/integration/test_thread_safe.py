@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from shotgun_api3.shotgun import Shotgun
 
-from sg_tools import ThreadSafeShotgun
+from sg_utils import ThreadSafeShotgun
 
 
 @pytest.mark.integration

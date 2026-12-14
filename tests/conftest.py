@@ -14,7 +14,7 @@ import pytest
 from fake_sg import start_server
 from shotgun_api3.shotgun import Shotgun
 
-from sg_tools import AsyncShotgun
+from sg_utils import AsyncShotgun
 
 FAKE_SG_SCRIPT_NAME = "fake-sg"
 """Script name of the only account on fake-sg's bundled empty site."""

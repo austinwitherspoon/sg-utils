@@ -1,9 +1,9 @@
-"""Integration tests for :class:`sg_tools.AsyncShotgun` against a real site."""
+"""Integration tests for :class:`sg_utils.AsyncShotgun` against a real site."""
 
 import pytest
 from shotgun_api3.shotgun import Shotgun
 
-from sg_tools import AsyncShotgun
+from sg_utils import AsyncShotgun
 
 
 def _async_client(sg: Shotgun) -> AsyncShotgun:

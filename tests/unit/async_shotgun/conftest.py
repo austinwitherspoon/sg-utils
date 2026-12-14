@@ -13,7 +13,7 @@ from typing import Any
 import httpx2
 import pytest
 
-from sg_tools import AsyncShotgun
+from sg_utils import AsyncShotgun
 
 MOCK_URL = "https://sg.example.com"
 """Base URL of the mocked site."""

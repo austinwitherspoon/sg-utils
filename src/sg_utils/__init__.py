@@ -5,16 +5,16 @@ Provides :class:`ThreadSafeShotgun` for sharing one connection across threads, a
 :class:`CachedFind` and :class:`CachedFindOne`.
 
 Example:
-    >>> import sg_tools
-    >>> isinstance(sg_tools.__version__, str)
+    >>> import sg_utils
+    >>> isinstance(sg_utils.__version__, str)
     True
 """
 
 from importlib.metadata import version
 
-from sg_tools.async_shotgun import AsyncShotgun
-from sg_tools.cache import CachedFind, CachedFindOne
-from sg_tools.thread_safe import DEFAULT_MAX_WORKERS, ThreadSafeShotgun
+from sg_utils.async_shotgun import AsyncShotgun
+from sg_utils.cache import CachedFind, CachedFindOne
+from sg_utils.thread_safe import DEFAULT_MAX_WORKERS, ThreadSafeShotgun
 
 __all__ = [
     "DEFAULT_MAX_WORKERS",

@@ -59,7 +59,7 @@ requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = "sg_tools"
+module-name = "sg_utils"
 
 # --- Ruff -------------------------------------------------------------------
 [tool.ruff]
@@ -100,7 +100,7 @@ testpaths = ["tests", "src"]
 addopts = [
     "--strict-markers",
     "--doctest-modules",
-    "--cov=sg_tools",
+    "--cov=sg_utils",
     "--cov-report=term-missing",
 ]
 asyncio_mode = "auto"
@@ -111,7 +111,7 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-source = ["sg_tools"]
+source = ["sg_utils"]
 
 [tool.coverage.report]
 fail_under = 90

@@ -1,7 +1,7 @@
-"""Connection settings for :class:`~sg_tools.AsyncShotgun`.
+"""Connection settings for :class:`~sg_utils.AsyncShotgun`.
 
 Example:
-    >>> from sg_tools.async_shotgun import AsyncShotgunConfig
+    >>> from sg_utils.async_shotgun import AsyncShotgunConfig
     >>> config = AsyncShotgunConfig(lambda: {"api_max_entities_per_page": 250})
     >>> config.set_server_params("https://example.shotgrid.autodesk.com")
     >>> config.scheme, config.server, config.api_path, config.records_per_page
@@ -33,7 +33,7 @@ def env_int(name: str, default: int | None) -> int | None:
         ValueError: If the variable is not an integer, or is negative.
 
     Example:
-        >>> from sg_tools.async_shotgun._config import env_int
+        >>> from sg_utils.async_shotgun._config import env_int
         >>> env_int("SG_TOOLS_SURELY_UNSET_VARIABLE", 3000)
         3000
     """
@@ -52,7 +52,7 @@ def env_int(name: str, default: int | None) -> int | None:
 
 
 class AsyncShotgunConfig:
-    """Settings that control how an :class:`~sg_tools.AsyncShotgun` talks to the server.
+    """Settings that control how an :class:`~sg_utils.AsyncShotgun` talks to the server.
 
     Change attributes on a client's ``config`` to tune it after construction, for example
     ``sg.config.timeout_secs = 30``.
@@ -90,7 +90,7 @@ class AsyncShotgunConfig:
             store.
 
     Example:
-        >>> from sg_tools.async_shotgun import AsyncShotgunConfig
+        >>> from sg_utils.async_shotgun import AsyncShotgunConfig
         >>> config = AsyncShotgunConfig(dict)
         >>> config.timeout_secs = 30
         >>> config.max_rpc_attempts
@@ -143,7 +143,7 @@ class AsyncShotgunConfig:
             ValueError: If the URL does not use ``http`` or ``https``.
 
         Example:
-            >>> from sg_tools.async_shotgun import AsyncShotgunConfig
+            >>> from sg_utils.async_shotgun import AsyncShotgunConfig
             >>> config = AsyncShotgunConfig(dict)
             >>> config.set_server_params("http://localhost:8000/sub")
             >>> config.server, config.api_path
@@ -179,7 +179,7 @@ class AsyncShotgunConfig:
             A URL such as ``http://user:pass@10.0.0.1:8080``.
 
         Example:
-            >>> from sg_tools.async_shotgun import AsyncShotgunConfig
+            >>> from sg_utils.async_shotgun import AsyncShotgunConfig
             >>> config = AsyncShotgunConfig(dict)
             >>> config.proxy_server = "10.0.0.1"
             >>> config.proxy_url

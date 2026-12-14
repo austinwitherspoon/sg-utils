@@ -9,7 +9,7 @@ import httpx2
 import pytest
 from shotgun_api3.shotgun import ShotgunError, ShotgunFileDownloadError, ShotgunThumbnailNotReady
 
-from sg_tools import AsyncShotgun
+from sg_utils import AsyncShotgun
 
 from .conftest import MOCK_URL, MockSite
 
@@ -364,7 +364,7 @@ async def test_static_thumbnail_to_cloud_storage(mock_sg, mock_site, image):
 )
 def test_guess_content_type(name, expected):
     """Content types use the video types shotgun_api3 registers, then octet-stream."""
-    from sg_tools.async_shotgun import _client
+    from sg_utils.async_shotgun import _client
 
     assert _client._guess_content_type(name) == (expected or "application/octet-stream")
 

@@ -1,10 +1,10 @@
 # Cached queries
 
-Use {class}`~sg_tools.CachedFind` or {class}`~sg_tools.CachedFindOne` to define a query without
+Use {class}`~sg_utils.CachedFind` or {class}`~sg_utils.CachedFindOne` to define a query without
 connecting to a site. Call `get(sg)` when you need its results:
 
 ```python
-from sg_tools import CachedFind, CachedFindOne
+from sg_utils import CachedFind, CachedFindOne
 
 EDITORIAL_GROUP = CachedFindOne("Group", [["name", "is", "Editorial"]], ["name"])
 ACTIVE_PROJECTS = CachedFind("Project", [["sg_status", "is", "Active"]], ["name"], cache_ttl=60)

@@ -6,7 +6,7 @@ Example:
         import asyncio
         import os
 
-        from sg_tools import AsyncShotgun
+        from sg_utils import AsyncShotgun
 
 
         async def main() -> None:
@@ -61,15 +61,15 @@ from shotgun_api3.shotgun import (
     _translate_filters,
 )
 
-from sg_tools.async_shotgun._config import AsyncShotgunConfig, env_int
-from sg_tools.async_shotgun._http import form_fields, keepalive_socket_options
-from sg_tools.async_shotgun._transform import (
+from sg_utils.async_shotgun._config import AsyncShotgunConfig, env_int
+from sg_utils.async_shotgun._http import form_fields, keepalive_socket_options
+from sg_utils.async_shotgun._transform import (
     dict_to_extra_data,
     dict_to_list,
     transform_inbound,
     transform_outbound,
 )
-from sg_tools.async_shotgun._types import Entity, Filters, JSONValue, SortSpec
+from sg_utils.async_shotgun._types import Entity, Filters, JSONValue, SortSpec
 
 __all__ = ["AsyncShotgun"]
 
@@ -97,7 +97,7 @@ class _Credentials(NamedTuple):
 
 
 _CREDENTIAL_OVERRIDE: contextvars.ContextVar[tuple[object, _Credentials] | None] = (
-    contextvars.ContextVar("sg_tools_async_shotgun_credentials", default=None)
+    contextvars.ContextVar("sg_utils_async_shotgun_credentials", default=None)
 )
 """Per-task override used by :meth:`AsyncShotgun.authenticate_human_user`.
 
@@ -219,7 +219,7 @@ class AsyncShotgun:
 
             import os
 
-            from sg_tools import AsyncShotgun
+            from sg_utils import AsyncShotgun
 
             sg = AsyncShotgun(
                 os.environ["SG_URL"],

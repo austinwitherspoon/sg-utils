@@ -3,7 +3,7 @@
 Use :class:`ThreadSafeShotgun` when multiple threads need to share one connection.
 
 Example:
-    >>> from sg_tools import ThreadSafeShotgun
+    >>> from sg_utils import ThreadSafeShotgun
     >>> issubclass(ThreadSafeShotgun, Shotgun)
     True
 """
@@ -164,7 +164,7 @@ class ThreadSafeShotgun(Shotgun):
             import os
             from concurrent.futures import ThreadPoolExecutor
 
-            from sg_tools import ThreadSafeShotgun
+            from sg_utils import ThreadSafeShotgun
 
             with ThreadSafeShotgun(
                 os.environ["SG_URL"],

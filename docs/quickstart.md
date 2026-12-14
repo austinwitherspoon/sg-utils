@@ -9,14 +9,14 @@ in your code:
 
 ## Option 1: Using threads
 
-If your code uses threads, use {class}`~sg_tools.ThreadSafeShotgun` instead of
+If your code uses threads, use {class}`~sg_utils.ThreadSafeShotgun` instead of
 `shotgun_api3.Shotgun`. It has the exact same methods, and you can share one instance across
 threads:
 
 ```python
 import os
 
-from sg_tools import ThreadSafeShotgun
+from sg_utils import ThreadSafeShotgun
 
 with ThreadSafeShotgun(
     os.environ["SG_URL"],
@@ -31,13 +31,13 @@ See {doc}`thread_safe` for more details.
 
 ## Option 2: Using `asyncio`
 
-If your code uses `async` and `await`, use {class}`~sg_tools.AsyncShotgun`:
+If your code uses `async` and `await`, use {class}`~sg_utils.AsyncShotgun`:
 
 ```python
 import asyncio
 import os
 
-from sg_tools import AsyncShotgun
+from sg_utils import AsyncShotgun
 
 
 async def main() -> None:

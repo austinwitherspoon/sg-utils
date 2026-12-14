@@ -10,7 +10,7 @@ from typing import Any
 
 from shotgun_api3.shotgun import OrderItem, Shotgun
 
-from sg_tools.thread_safe import ThreadSafeShotgun
+from sg_utils.thread_safe import ThreadSafeShotgun
 
 __all__ = ["CachedFind", "CachedFindOne"]
 

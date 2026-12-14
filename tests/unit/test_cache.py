@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 from shotgun_api3.shotgun import Shotgun
 
-from sg_tools import CachedFind, CachedFindOne, ThreadSafeShotgun
+from sg_utils import CachedFind, CachedFindOne, ThreadSafeShotgun
 
 
 def test_find_is_lazy_and_caches_results(fake_sg: Shotgun, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -73,7 +73,7 @@ def test_ttl_starts_after_query_and_expires_at_boundary(
 ) -> None:
     """Expiration uses elapsed monotonic time since the request completed."""
     clock = SimpleNamespace(monotonic=lambda: 5.0)
-    monkeypatch.setattr("sg_tools.cache.time", clock)
+    monkeypatch.setattr("sg_utils.cache.time", clock)
     original_find = fake_sg.find
 
     def find(*args, **kwargs):

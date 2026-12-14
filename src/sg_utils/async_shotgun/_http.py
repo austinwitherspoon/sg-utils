@@ -1,7 +1,7 @@
-"""HTTP helpers for :class:`~sg_tools.AsyncShotgun`.
+"""HTTP helpers for :class:`~sg_utils.AsyncShotgun`.
 
 Example:
-    >>> from sg_tools.async_shotgun._http import form_fields
+    >>> from sg_utils.async_shotgun._http import form_fields
     >>> form_fields({"entity_id": 5, "filmstrip": True})
     {'entity_id': '5', 'filmstrip': 'True'}
 """
@@ -31,7 +31,7 @@ def keepalive_socket_options() -> tuple[tuple[int, int, int], ...]:
 
     Example:
         >>> import socket
-        >>> from sg_tools.async_shotgun._http import keepalive_socket_options
+        >>> from sg_utils.async_shotgun._http import keepalive_socket_options
         >>> (socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1) in keepalive_socket_options()
         True
     """
@@ -70,7 +70,7 @@ def form_fields(params: Mapping[str, Any]) -> dict[str, str]:
         The parameters with string values.
 
     Example:
-        >>> from sg_tools.async_shotgun._http import form_fields
+        >>> from sg_utils.async_shotgun._http import form_fields
         >>> form_fields({"multipart_upload": False})
         {'multipart_upload': 'False'}
     """
